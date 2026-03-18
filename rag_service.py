@@ -52,7 +52,10 @@ def build_search_query(data) -> str:
     search_terms = []
     if data.question:
         search_terms.append(data.question)
-    key_figures = [data.judge, data.right_witness, data.left_witness, data.reconciliator]
+
+    tribunal_houses = {"XIII", "XIV", "XV", "XVI", "13", "14", "15", "16"}
+    key_figures = [h.figure_name for h in data.houses if str(h.maison).upper() in tribunal_houses]
+
     for fig in key_figures:
         search_terms.append(f"figure géomantique {fig}")
     for h in data.houses:
